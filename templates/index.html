@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Task Manager</title>
+    <style>
+        /* Modern Dark Theme */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #121212; 
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+        .app-card { 
+            background: #1e1e1e; 
+            width: 100%;
+            max-width: 400px; 
+            padding: 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        }
+        h2 { color: #bb86fc; margin-top: 0; font-weight: 300; }
+        
+        /* Styled Input Group */
+        .input-group { display: flex; margin-bottom: 25px; border-radius: 50px; overflow: hidden; background: #2c2c2c; }
+        input { 
+            border: none; background: transparent; color: white; 
+            padding: 12px 20px; flex-grow: 1; outline: none; 
+        }
+        button { 
+            background: #03dac6; color: #000; border: none; 
+            padding: 0 20px; cursor: pointer; font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background: #018786; }
+
+        /* Task List Styling */
+        ul { list-style: none; padding: 0; }
+        li { 
+            background: #2c2c2c; margin-bottom: 10px; padding: 12px 20px; 
+            border-radius: 8px; display: flex; justify-content: space-between; align-items: center;
+            transition: transform 0.2s;
+        }
+        li:hover { transform: scale(1.02); }
+        
+        .remove-link { 
+            background: #cf6679; color: white; text-decoration: none; 
+            font-size: 12px; padding: 5px 10px; border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="app-card">
+        <h2>Cloud Tasks</h2>
+        
+        <form action="/add" method="POST" class="input-group">
+            <input type="text" name="todo" placeholder="New entry..." required>
+            <button type="submit">SAVE</button>
+        </form>
+
+        <ul>
+            {% for todo in todos %}
+            <li>
+                <span>{{ todo.task }}</span>
+                <a href="/delete/{{ todo.id }}" class="remove-link">DELETE</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
